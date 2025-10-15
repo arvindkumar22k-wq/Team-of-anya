@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Team of Aanya — Sample Website</title>
+  <meta name="description" content="Simple responsive website template" />
+  <style>
+    /* Basic reset */
+    * {box-sizing: border-box; margin:0; padding:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    body {line-height:1.6; color:#0f172a; background:#f8fafc; padding:20px;}
+    .container{max-width:980px;margin:0 auto;padding:24px;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .brand{display:flex;align-items:center;gap:10px;}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#06b6d4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;}
+    nav a{margin-left:14px;text-decoration:none;color:#334155;font-weight:600;}
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px;}
+    .hero h1{font-size:1.9rem;margin-bottom:8px;}
+    .hero p{color:#475569;}
+    .cta{margin-top:12px;}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;}
+    .btn-primary{background:#0ea5a4;color:#fff;}
+    .btn-outline{border:2px solid #e2e8f0;color:#0f172a;background:transparent;margin-left:8px;}
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px;}
+    .card{padding:14px;border-radius:10px;background:#f1f5f9;}
+    footer{margin-top:28px;text-align:center;color:#64748b;font-size:0.9rem;}
+    form{display:grid;gap:10px;margin-top:12px;}
+    input, textarea{padding:10px;border-radius:8px;border:1px solid #e2e8f0;}
+    @media(min-width:760px){
+      .hero{grid-template-columns:1fr 380px;align-items:center;}
+      .features{grid-template-columns:repeat(3,1fr);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TA</div>
+        <div>
+          <div style="font-weight:800">Team of Aanya</div>
+          <div style="font-size:0.85rem;color:#64748b">Cricket · Fantasy · Blog</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div>
+        <h1>Welcome — Tumhara simple aur fast website</h1>
+        <p>Yeh ek starter template hai jo mobile-friendly aur clean design ke saath aata hai. Isme tum apna content, images, blog link ya Dream11 tips add kar sakte ho.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Contact karo</a>
+          <a class="btn btn-outline" href="#features">Features dekho</a>
+        </div>
+
+        <section id="about" style="margin-top:18px">
+          <h3>About</h3>
+          <p style="color:#475569">Yahan tum apne website ka short description likh sakte ho — purpose, services, ya koi special offering.</p>
+        </section>
+      </div>
+
+      <div style="padding:16px;border-radius:10px;background:linear-gradient(180deg,#eef2ff,#f0fdf4);">
+        <h3 style="margin-bottom:8px">Quick Contact</h3>
+        <form id="contact" onsubmit="submitForm(event)">
+          <input id="name" placeholder="Tumhara naam" required />
+          <input id="email" type="email" placeholder="Email" required />
+          <textarea id="message" rows="4" placeholder="Message ya requirement" required></textarea>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" type="submit">Send</button>
+            <button class="btn btn-outline" type="button" onclick="fillDemo()">Demo</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="card">
+        <h4>Fast setup</h4>
+        <p style="font-size:0.95rem">Static HTML se 5 minute me running website.</p>
+      </div>
+      <div class="card">
+        <h4>Mobile first</h4>
+        <p style="font-size:0.95rem">Responsive layout, mobile pe bhi clean dikhega.</p>
+      </div>
+      <div class="card">
+        <h4>Deploy options</h4>
+        <p style="font-size:0.95rem">Github Pages / Netlify / Vercel / Shared hosting sab supported.</p>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Team of Aanya • Built with ❤️
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      alert('Thanks ' + name + '! Message received (demo). Main isse aage integrate kar dunga.');
+      e.target.reset();
+    }
+    function fillDemo(){
+      document.getElementById('name').value = 'Arvind Kumar';
+      document.getElementById('email').value = 'arvind@example.com';
+      document.getElementById('message').value = 'Mujhe website customize karni hai. Contact karo.';
+    }
+  </script>
+</body>
+</html>
